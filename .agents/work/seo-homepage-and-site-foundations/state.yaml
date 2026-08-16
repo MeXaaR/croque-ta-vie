@@ -1,0 +1,23 @@
+version: 2
+work_id: seo-homepage-and-site-foundations
+mode: need
+status: researching
+resume_state: null
+source:
+  kind: request
+  external_id: null
+tracker:
+  mode: off
+  provider: null
+  project: null
+prd:
+  revision: 0
+  approved_by: null
+  approved_at: null
+  fingerprint: null
+items: {}
+history:
+  - at: 2026-08-16T14:10:47Z
+    from: draft
+    to: researching
+    reason: normalized-intake-created
