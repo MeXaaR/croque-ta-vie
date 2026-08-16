@@ -1,32 +1,10 @@
-"use client";
+import { ContactCta } from "./_components/ContactCta";
+import { JsonLd } from "./_components/JsonLd";
+import { SiteFooter } from "./_components/SiteFooter";
+import { SiteHeader } from "./_components/SiteHeader";
+import { bookingUrl, organizationJsonLd, pageMetadata, websiteJsonLd } from "./_data/site";
 
-import { useEffect, useState } from "react";
-
-const bookingUrl = "https://diet.alivio.fr/dieteticien/anna-lorand";
-
-const slides = [
-  {
-    image: "/anna-cheval.jpg",
-    eyebrow: "Anna Lorand · Vallée d’Aure",
-    title: <>Diététicienne<br /><em>nutritionniste</em></>,
-    text: "Consultations au cabinet d’Arreau, à domicile et en visio.",
-    position: "center 42%",
-  },
-  {
-    image: "/anna-randonnee.jpg",
-    eyebrow: "Avec l’application ALIVIO",
-    title: <>Accompagnée,<br /><em>même entre deux RDV</em></>,
-    text: "Messagerie, carnet alimentaire, recettes et documents : votre suivi continue 6j/7.",
-    position: "center 62%",
-  },
-  {
-    image: "/anna-parapente.jpg",
-    eyebrow: "Nutrition · sport · grand air",
-    title: <>Trouver son équilibre.<br /><em>Et le garder.</em></>,
-    text: "Rejoignez mon quotidien et mes conseils sur Instagram : @annaladiet.",
-    position: "center 45%",
-  },
-];
+export const metadata = pageMetadata("Croque Ta Vie, avec Anna — Diététicienne nutritionniste à Arreau", "Anna Lorand vous accompagne au cabinet d’Arreau, à domicile et en visio pour trouver un équilibre alimentaire durable.", "/", "/anna-randonnee.jpg");
 
 const vision = [
   "Pas de régime strict, mais un rééquilibrage alimentaire",
@@ -38,51 +16,23 @@ const vision = [
 ];
 
 export default function Home() {
-  const [slide, setSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setSlide((current) => (current + 1) % slides.length), 6500);
-    return () => window.clearInterval(timer);
-  }, []);
-
   return (
     <main>
-      <header className="site-header">
-        <a className="brand" href="#accueil" aria-label="Croque Ta Vie, accueil">
-          <img className="brand-mascot" src="/croque-ta-vie-carotte.png" alt="" />
-          <span className="brand-name">Croque Ta Vie <em>Avec Anna</em></span>
-        </a>
-        <nav aria-label="Navigation principale">
-          <a href="#vision">Ma vision</a>
-          <a href="#suivis">Les suivis</a>
-          <a href="#anna">Qui suis-je ?</a>
-          <a href="#ateliers">Ateliers</a>
-        </nav>
-        <a className="button button-small" href={bookingUrl} target="_blank" rel="noreferrer">Prendre rendez-vous</a>
-      </header>
+      <SiteHeader />
 
-      <section className="hero" id="accueil" aria-roledescription="carrousel" aria-label="Présentation de Croque Ta Vie avec Anna">
-        {slides.map((item, index) => (
-          <div className={`hero-slide ${index === slide ? "is-active" : ""}`} key={item.eyebrow} aria-hidden={index !== slide}>
-            <img src={item.image} alt="" style={{ objectPosition: item.position }} />
-            <div className="hero-shade" />
-            <div className="hero-content">
-              <p className="eyebrow light"><span />{item.eyebrow}</p>
-              <h1>{item.title}</h1>
-              <p className="hero-text">{item.text}</p>
-              <div className="hero-actions">
-                <a className="button button-coral" href={bookingUrl} target="_blank" rel="noreferrer">Réserver une consultation <span>↗</span></a>
-                <a className="ghost-link" href="#vision">Découvrir mon approche <span>↓</span></a>
-              </div>
+      <section className="hero hero-static" id="accueil" aria-label="Présentation de Croque Ta Vie avec Anna">
+        <div className="hero-slide is-active">
+          <img src="/anna-randonnee.jpg" alt="Anna en randonnée dans les Hautes-Pyrénées" style={{ objectPosition: "center 62%" }} />
+          <div className="hero-shade" />
+          <div className="hero-content">
+            <p className="eyebrow light"><span />Anna Lorand · Arreau · Vallée d’Aure</p>
+            <h1>Diététicienne<br /><em>nutritionniste</em></h1>
+            <p className="hero-text">Consultations au cabinet d’Arreau, à domicile jusqu’à 30 km et en visio partout en France.</p>
+            <div className="hero-actions">
+              <a className="button button-coral" href={bookingUrl} target="_blank" rel="noreferrer">Réserver une consultation <span>↗</span></a>
+              <a className="ghost-link" href="/consultations-suivis-tarifs">Voir les consultations <span>→</span></a>
             </div>
           </div>
-        ))}
-        <div className="slider-controls" aria-label="Choisir une diapositive">
-          {slides.map((item, index) => (
-            <button className={index === slide ? "active" : ""} onClick={() => setSlide(index)} key={item.eyebrow} aria-label={`Afficher la diapositive ${index + 1}`} aria-current={index === slide}>
-              <span>0{index + 1}</span>
-            </button>
-          ))}
         </div>
       </section>
 
@@ -125,8 +75,8 @@ export default function Home() {
         <div className="role-copy">
           <p className="lead">L’alimentation nous concerne tous.</p>
           <p>Quel que soit votre âge, vos contraintes ou votre problématique, je prends en considération vos besoins. L’objectif : enrichir vos connaissances, vous soutenir et vous rendre progressivement autonome.</p>
-          <p>Entre les rendez-vous, je reste disponible via la messagerie ALIVIO. Vous y retrouvez aussi des documents pratiques, vos objectifs et des recettes saines et gourmandes.</p>
-          <a className="text-link" href="#suivis">En savoir plus sur les suivis <span>↓</span></a>
+            <p>Entre les rendez-vous, je reste disponible via la messagerie ALIVIO. Vous y retrouvez aussi des documents pratiques, vos objectifs et des recettes saines et gourmandes.</p>
+          <a className="text-link" href="/pourquoi-consulter-dieteticienne">Savoir pourquoi consulter <span>→</span></a>
         </div>
       </section>
 
@@ -149,7 +99,7 @@ export default function Home() {
       <section className="strengths section-narrow">
         <p className="eyebrow"><span /> Mes atouts</p>
         <div className="strength-grid">
-          <article><span>01</span><h3>Un suivi personnalisé 6j/7</h3><p>Vous n’êtes pas seul entre deux consultations.</p></article>
+          <article><span>01</span><h3>Un suivi personnalisé 5j/7</h3><p>Vous n’êtes pas seul entre deux consultations.</p></article>
           <article><span>02</span><h3>L’application ALIVIO</h3><p>Messagerie, carnet alimentaire, recettes, documents et suivi des progrès.</p></article>
           <article><span>03</span><h3>Un impédancemètre professionnel</h3><p>Une lecture précise de votre composition corporelle, sans se limiter au poids.</p></article>
         </div>
@@ -166,16 +116,19 @@ export default function Home() {
             <span className="card-kicker">Premier rendez-vous · environ 1 h 30</span>
             <h3>Le bilan nutritionnel</h3>
             <p>Mode de vie, habitudes, santé, mesures et objectifs : nous posons ensemble les bases d’un suivi entièrement personnalisé.</p>
+            <a className="text-link" href="/consultations-suivis-tarifs">Voir les tarifs <span>→</span></a>
           </article>
           <article>
-            <span className="card-kicker">Rendez-vous suivants · environ 45 min</span>
+            <span className="card-kicker">Rendez-vous suivants · 1 h ou 30 min</span>
             <h3>Les consultations de suivi</h3>
             <p>Nous faisons le point sur vos progrès et difficultés, puis ajustons vos objectifs pour continuer à avancer durablement.</p>
+            <a className="text-link" href="/consultations-suivis-tarifs">Comparer les formats <span>→</span></a>
           </article>
           <article>
             <span className="card-kicker">Cabinet & domicile</span>
             <h3>La mesure EBiody</h3>
             <p>Masse graisseuse, musculaire, hydrique et osseuse : une mesure professionnelle pour suivre ce que la balance seule ne montre pas.</p>
+            <a className="text-link" href="/pourquoi-consulter-dieteticienne">Pourquoi consulter ? <span>→</span></a>
           </article>
         </div>
       </section>
@@ -183,11 +136,12 @@ export default function Home() {
       <section className="tools section-narrow">
         <article className="tool-card alivio">
           <div><p className="eyebrow light"><span /> Votre suivi dans la poche</p><h2>ALIVIO</h2></div>
-          <p>Complétez votre carnet alimentaire, échangez avec Anna, retrouvez recettes, documents, objectifs et statistiques au même endroit.</p>
+          <p>Complétez votre carnet alimentaire, échangez avec moi, retrouvez recettes, documents, objectifs et statistiques au même endroit.</p>
           <div className="app-links" aria-label="Télécharger l’application patient ALIVIO">
             <a href="https://apps.apple.com/fr/app/alivio/id1502455021" target="_blank" rel="noreferrer">Télécharger sur iPhone <span>↗</span></a>
             <a href="https://play.google.com/store/apps/details?id=fr.alivio.app&hl=fr" target="_blank" rel="noreferrer">Télécharger sur Android <span>↗</span></a>
           </div>
+          <a href="/suivi-dietetique-alivio">Découvrir le suivi ALIVIO <span>→</span></a>
         </article>
         <article className="tool-card ebiody">
           <div><p className="eyebrow"><span /> Mesurer autrement</p><h2>EBiody</h2></div>
@@ -208,7 +162,7 @@ export default function Home() {
           <p className="eyebrow"><span /> Des supports faits maison</p>
           <h2>Comprendre mieux.<br /><em>Choisir librement.</em></h2>
           <p className="lead">Des repères simples à garder sous la main.</p>
-          <p>Au fil de votre accompagnement, Anna vous remet des fiches visuelles conçues pour transformer les conseils de la consultation en gestes concrets au quotidien.</p>
+          <p>Au fil de votre accompagnement, je vous remets des fiches visuelles conçues pour transformer les conseils de la consultation en gestes concrets au quotidien.</p>
           <ul className="resource-topics">
             <li>Composer une assiette équilibrée</li>
             <li>Comparer les aliments sans les diaboliser</li>
@@ -222,9 +176,9 @@ export default function Home() {
       <section className="availability section-narrow">
         <div className="availability-title"><p className="eyebrow"><span /> Disponibilités</p><h2>Trois façons<br /><em>de se rencontrer.</em></h2></div>
         <div className="schedule">
-          <div><span className="place cabinet">Cabinet</span><strong>Arreau</strong><p>Lundi, mercredi, vendredi<br />13 h — 20 h</p></div>
-          <div><span className="place home">À domicile</span><strong>35 km autour d’Arreau</strong><p>Matinées en début de semaine<br />et mardi / jeudi</p></div>
-          <div><span className="place visio">En visio</span><strong>Partout en France</strong><p>Du lundi au vendredi<br />selon les créneaux disponibles</p></div>
+          <div><span className="place cabinet">Cabinet</span><strong>Arreau</strong><p>Lundi, mercredi, vendredi<br />12 h — 20 h</p><a className="text-link" href="/dieteticienne-arreau-vallee-aure">Découvrir <span>→</span></a></div>
+          <div><span className="place home">À domicile</span><strong>30 km autour d’Arreau</strong><p>Du lundi au vendredi<br />selon les créneaux disponibles</p><a className="text-link" href="/consultation-dietetique-domicile-vallee-aure">Découvrir <span>→</span></a></div>
+          <div><span className="place visio">En visio</span><strong>Partout en France</strong><p>Google Meet · lundi au vendredi<br />selon les créneaux disponibles</p><a className="text-link" href="/consultation-dietetique-visio">Découvrir <span>→</span></a></div>
         </div>
         <div className="refund-note">Certaines mutuelles remboursent les consultations diététiques. Pensez à vérifier les modalités de votre contrat.</div>
       </section>
@@ -234,7 +188,7 @@ export default function Home() {
           <p className="eyebrow light"><span /> Ateliers diététiques en vallée d’Aure</p>
           <h2>Apprendre ensemble.<br /><em>Agir pour soi.</em></h2>
           <p>Des ateliers d’une heure pour apprendre, échanger et découvrir de nouvelles approches avec des personnes qui partagent les mêmes problématiques.</p>
-          <span className="button button-light button-disabled" aria-disabled="true">Voir les prochains ateliers</span>
+          <a className="button button-light" href="/ateliers-dietetiques-vallee-aure">Découvrir les ateliers <span>→</span></a>
           <p className="workshop-return">Les ateliers reviennent fin de l’année 2026.</p>
         </div>
         <ul>
@@ -246,21 +200,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="contact" id="contact">
-        <div><p className="eyebrow light"><span /> Prêt·e à tenter l’aventure ?</p><h2>On trouve votre<br /><em>équilibre ensemble.</em></h2></div>
-        <div className="contact-panel">
-          <p>Choisissez votre créneau en quelques clics sur ALIVIO. Cabinet, domicile ou visio : sélectionnez la formule adaptée à votre quotidien.</p>
-          <a className="button button-coral" href={bookingUrl} target="_blank" rel="noreferrer">Prendre rendez-vous <span>↗</span></a>
-          <small>Maison de santé · 7 avenue de la Gare · 65240 Arreau</small>
-        </div>
-      </section>
-
-      <footer>
-        <a className="brand brand-footer" href="#accueil"><img className="brand-mascot" src="/croque-ta-vie-carotte.png" alt="" /><span className="brand-name">Croque Ta Vie <em>Avec Anna</em></span></a>
-        <p>La nutrition comme carburant d’une vie qui bouge.</p>
-        <div><a href={bookingUrl} target="_blank" rel="noreferrer">Rendez-vous</a><a href="https://www.instagram.com/annaladiet" target="_blank" rel="noreferrer">Instagram</a><a href="#accueil">Retour en haut</a></div>
-        <small>© 2026 Anna Lorand · Diététicienne nutritionniste</small>
-      </footer>
+      <ContactCta /><SiteFooter /><JsonLd data={organizationJsonLd} /><JsonLd data={websiteJsonLd} />
     </main>
   );
 }
