@@ -18,7 +18,7 @@ npm test
 npm run lint
 ```
 
-`npm test` construit l’export statique puis contrôle les huit pages publiques, leurs métadonnées, les informations pratiques, les fichiers d’indexation et les données structurées.
+`npm test` construit l’export statique puis contrôle les quinze pages publiques, leurs métadonnées, les informations pratiques, les fichiers d’indexation et les données structurées.
 
 ## Publication
 

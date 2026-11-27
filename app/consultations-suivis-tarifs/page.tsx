@@ -1,3 +1,4 @@
+import "./pricing.css";
 import { Breadcrumbs } from "../_components/Breadcrumbs";
 import { ContactCta } from "../_components/ContactCta";
 import { JsonLd } from "../_components/JsonLd";
@@ -7,18 +8,88 @@ import { SiteHeader } from "../_components/SiteHeader";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "../_data/site";
 
 const path = "/consultations-suivis-tarifs";
+const description = "Comparez les durées et tarifs des consultations diététiques en individuel ou en duo, du premier bilan au suivi. Découvrez aussi l’accompagnement 5 j/7.";
+const individual = [
+  ["Bilan nutritionnel", "1 h 30", "65 €"],
+  ["Suivi long", "1 h", "45 €"],
+  ["Suivi court", "30 min", "25 €"],
+];
+const duo = [
+  ["Bilan en duo", "2 h", "100 €"],
+  ["Suivi long en duo", "1 h", "60 €"],
+  ["Suivi court en duo", "30 min", "35 €"],
+];
+
 export const dynamic = "force-static";
-export const metadata = pageMetadata("Consultations, suivis et tarifs — Croque Ta Vie", "Comparez les bilans et suivis individuels, en duo et l’accompagnement ALIVIO d’Anna Lorand.", path, "/images/consultations-tarifs.jpg");
-const individual = [["Bilan nutritionnel", "1 h 30", "65 €"], ["Suivi long", "1 h", "45 €"], ["Suivi court", "30 min", "25 €"]];
-const duo = [["Bilan en duo", "2 h", "100 €"], ["Suivi long en duo", "1 h", "60 €"], ["Suivi court en duo", "30 min", "35 €"]];
+export const metadata = pageMetadata("Consultations et tarifs — Croque Ta Vie", description, path, "/images/consultations-tarifs.jpg");
+
+function Pricing({ title, rows }: { title: string; rows: string[][] }) {
+  return (
+    <article className="pricing-card">
+      <h3>{title}</h3>
+      {rows.map(([label, duration, price]) => (
+        <div className="price-row" key={label}>
+          <span><strong>{label}</strong><small>{duration}</small></span>
+          <b>{price}</b>
+        </div>
+      ))}
+    </article>
+  );
+}
 
 export default function ConsultationsPage() {
-  return <main><SiteHeader /><PageHero eyebrow="Consultations & tarifs" title="Un accompagnement" emphasis="à votre rythme." text="Individuel, duo ou suivi quotidien : choisissez le format adapté à votre besoin." image="/images/consultations-tarifs.jpg" alt="Carnet et légumes sur une table chaleureuse face aux montagnes" /><Breadcrumbs current="Consultations, suivis et tarifs" />
-    <section className="content-section intro-grid"><div><p className="eyebrow"><span /> Les formats</p><h2>Des repères clairs.<br /><em>Sans surprise.</em></h2></div><div><p className="lead">Le bilan pose les bases de l’accompagnement. Les rendez-vous de suivi permettent ensuite de faire le point et d’ajuster les objectifs.</p><p>Chaque consultation associe un temps d’écoute, des conseils adaptés et des supports pratiques. Elle peut être réalisée individuellement ou en duo, au cabinet, à domicile ou en visio selon les modalités proposées.</p></div></section>
-    <section className="pricing-section"><Pricing title="Consultations individuelles" rows={individual} /><Pricing title="Consultations en duo" rows={duo} /><article className="pricing-card pricing-highlight"><span className="card-kicker">Accompagnement mensuel</span><h3>Suivi quotidien ALIVIO</h3><strong>160 € <small>/ mois</small></strong><p>Entre les consultations, je vérifie le carnet alimentaire, partage des recettes, suis les mensurations, ajuste le plan et reste disponible 5j/7. Un bilan est réalisé chaque semaine.</p><a className="text-link" href="/suivi-dietetique-alivio">Voir le suivi ALIVIO <span>→</span></a></article></section>
-    <section className="content-section split-cards"><article><span>01</span><h3>Le bilan comprend</h3><ul><li>Un échange approfondi sur votre mode de vie, vos habitudes et vos besoins</li><li>Un bilan nutritionnel complet et la définition d’objectifs personnalisés</li><li>Des mesures et une analyse corporelle par impédancemètre en présentiel</li><li>Des fiches conseils, des recommandations et une introduction à ALIVIO</li></ul></article><article><span>02</span><h3>Le suivi comprend</h3><ul><li>Un retour sur les semaines précédentes, les avancées et les difficultés rencontrées</li><li>L’ajustement des objectifs selon votre quotidien et vos demandes</li><li>Le renouvellement des mesures et de l’analyse corporelle en présentiel</li><li>Des explications complémentaires pour enrichir vos connaissances et gagner en autonomie</li></ul></article></section>
-    <section className="process-section"><article><span>01</span><h3>Pour commencer</h3><p>Choisissez un bilan nutritionnel. Ce premier rendez-vous me permet de comprendre votre situation et de construire avec vous des objectifs adaptés.</p></article><article><span>02</span><h3>Pour faire le point</h3><p>Les suivis de 1 h ou de 30 min servent à reprendre vos observations, vos questions et vos objectifs. Le format se choisit selon le temps nécessaire pour les sujets à aborder.</p></article><article><span>03</span><h3>Pour être accompagné entre les rendez-vous</h3><p>Le suivi quotidien ALIVIO complète les consultations avec un carnet, des échanges réguliers, des recettes et un bilan hebdomadaire.</p></article></section>
-    <p className="payment-note">Le suivi quotidien ALIVIO est réglé lors de la consultation qui le précède. Certaines mutuelles peuvent rembourser les consultations diététiques : renseignez-vous directement auprès de la vôtre.</p>
-    <section className="content-section next-links"><a href="/dieteticienne-arreau-vallee-aure">Au cabinet à Arreau <span>→</span></a><a href="/consultation-dietetique-domicile-vallee-aure">À domicile <span>→</span></a><a href="/consultation-dietetique-visio">En visio <span>→</span></a></section><ContactCta /><SiteFooter /><JsonLd data={serviceJsonLd("Consultations et suivis diététiques", "Bilans nutritionnels, consultations de suivi et accompagnement ALIVIO, en individuel ou en duo.", path, ["Arreau", "Vallée d’Aure", "France"])} /><JsonLd data={breadcrumbJsonLd("Consultations, suivis et tarifs", path)} /></main>;
+  return (
+    <main>
+      <SiteHeader />
+      <PageHero eyebrow="Consultations et tarifs" title="Votre suivi," emphasis="à votre rythme."
+        text="Un premier bilan pour faire connaissance, puis des rendez-vous de suivi pour avancer seul ou à deux."
+        image="/images/consultations-tarifs.jpg" alt="Carnet et légumes sur une table face aux montagnes" compact />
+      <Breadcrumbs current="Consultations et tarifs" />
+      <section className="content-section intro-grid">
+        <div>
+          <p className="eyebrow"><span /> Les tarifs</p>
+          <h2>En individuel<br /><em>ou en duo.</em></h2>
+        </div>
+        <div>
+          <p className="lead">Les tarifs sont les mêmes au cabinet, à domicile et en visio.</p>
+          <p>Pour une première consultation, choisissez un bilan. Pour les rendez-vous suivants, nous convenons d’un suivi court ou long selon ce que vous souhaitez aborder.</p>
+        </div>
+      </section>
+      <section className="pricing-section" aria-label="Tarifs et durées">
+        <Pricing title="Consultations individuelles" rows={individual} />
+        <Pricing title="Consultations en duo" rows={duo} />
+        <article className="pricing-card pricing-highlight">
+          <span className="card-kicker">Entre les consultations</span>
+          <h3>Accompagnement 5 j/7</h3>
+          <strong>160 € <small>/ mois</small></strong>
+          <p>Je relis votre carnet alimentaire, réponds à vos questions et fais le point avec vous chaque semaine dans ALIVIO.</p>
+          <a className="text-link" href="/suivi-dietetique-alivio">Découvrir l’accompagnement 5 j/7 <span aria-hidden="true">→</span></a>
+        </article>
+      </section>
+      <section className="content-section reason-grid" aria-label="Le contenu des rendez-vous">
+        <article>
+          <h3>Le premier bilan</h3>
+          <p>Nous parlons de votre santé, de vos habitudes et de ce que vous voulez changer. Nous fixons ensemble des objectifs et je vous remets des fiches adaptées aux sujets abordés.</p>
+          <p>En présentiel, je peux aussi vous proposer une mesure de votre composition corporelle.</p>
+          <a className="text-link" href="/impedancemetre-ebiody">Découvrir l’impédancemètre <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3>Les consultations de suivi</h3>
+          <p>Qu’avez-vous pu essayer depuis notre dernier rendez-vous ? Nous reprenons vos questions, vos progrès et les difficultés rencontrées pour choisir la suite ensemble.</p>
+          <p>Vous pouvez retrouver vos fiches, vos objectifs et des recettes dans l’application patient.</p>
+          <a className="text-link" href="/application-alivio">Découvrir l’application ALIVIO <span aria-hidden="true">→</span></a>
+        </article>
+      </section>
+      <p className="payment-note">L’accompagnement 5 j/7 est réglé lors de la consultation qui le précède. Certaines mutuelles remboursent les consultations diététiques. Pensez à vérifier les modalités de votre contrat.</p>
+      <nav className="content-section next-links" aria-label="Choisir le lieu du rendez-vous">
+        <a href="/consultation-dietetique-domicile-vallee-aure#cabinet">Au cabinet à Arreau <span aria-hidden="true">→</span></a>
+        <a href="/consultation-dietetique-domicile-vallee-aure#domicile">À domicile <span aria-hidden="true">→</span></a>
+        <a href="/consultation-dietetique-visio">En visio <span aria-hidden="true">→</span></a>
+      </nav>
+      <ContactCta />
+      <SiteFooter />
+      <JsonLd data={serviceJsonLd("Consultations et suivis diététiques", description, path, ["Arreau", "Vallée d’Aure", "France"])} />
+      <JsonLd data={breadcrumbJsonLd("Consultations et tarifs", path)} />
+    </main>
+  );
 }
-function Pricing({ title, rows }: { title: string; rows: string[][] }) { return <article className="pricing-card"><h3>{title}</h3>{rows.map(([label, duration, price]) => <div className="price-row" key={label}><span><strong>{label}</strong><small>{duration}</small></span><b>{price}</b></div>)}</article>; }

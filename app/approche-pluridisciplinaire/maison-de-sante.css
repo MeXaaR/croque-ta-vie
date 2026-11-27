@@ -1,0 +1,25 @@
+.health-centre-hero.page-hero figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--plum);
+}
+
+.health-centre-hero figcaption {
+  padding: .65rem 1.35rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.health-centre-hero figcaption a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.health-centre-examples p {
+  line-height: 1.7;
+}
+
+.health-centre-address .text-link {
+  display: table;
+}

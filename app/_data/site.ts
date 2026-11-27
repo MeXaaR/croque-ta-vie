@@ -7,16 +7,42 @@ export const phoneHref = "tel:+33679094900";
 export const email = "anna.lorand.diet@gmail.com";
 export const address = "7 avenue de la Gare, 65240 Arreau";
 
-export const routes = [
+type MenuLink = { href: string; label: string };
+type MenuSection = MenuLink & { overview?: string; children?: MenuLink[] };
+
+export const navigation: MenuSection[] = [
   { href: "/", label: "Accueil" },
-  { href: "/consultations-suivis-tarifs", label: "Consultations & tarifs" },
-  { href: "/pourquoi-consulter-dieteticienne", label: "Pourquoi consulter" },
-  { href: "/dieteticienne-arreau-vallee-aure", label: "Anna à Arreau" },
-  { href: "/consultation-dietetique-domicile-vallee-aure", label: "À domicile" },
-  { href: "/consultation-dietetique-visio", label: "En visio" },
-  { href: "/suivi-dietetique-alivio", label: "Suivi ALIVIO" },
-  { href: "/ateliers-dietetiques-vallee-aure", label: "Ateliers" },
-] as const;
+  { href: "/pourquoi-consulter-dieteticienne", label: "Pourquoi consulter ?" },
+  {
+    href: "/consultations-suivis-tarifs", label: "Consultations et tarifs", overview: "Tous les formats et tarifs",
+    children: [
+      { href: "/consultation-dietetique-domicile-vallee-aure", label: "Au cabinet et à domicile" },
+      { href: "/consultation-dietetique-visio", label: "En visio" },
+      { href: "/suivi-dietetique-alivio", label: "Accompagnement 5 j/7" },
+    ],
+  },
+  {
+    href: "/mes-outils-de-travail", label: "Mes outils de travail", overview: "Découvrir mes outils",
+    children: [
+      { href: "/application-alivio", label: "ALIVIO" },
+      { href: "/impedancemetre-ebiody", label: "L’impédancemètre" },
+      { href: "/approche-pluridisciplinaire", label: "Une approche pluridisciplinaire" },
+    ],
+  },
+  {
+    href: "/ateliers-dietetiques-vallee-aure", label: "Ateliers", overview: "Tous les ateliers",
+    children: [
+      { href: "/ateliers-cuisine-la-soulane", label: "Ateliers cuisine à la Soulane" },
+      { href: "/interventions-et-ateliers", label: "Interventions et ateliers" },
+    ],
+  },
+  { href: "/dieteticienne-arreau-vallee-aure", label: "Qui suis-je ?" },
+  { href: "/me-contacter", label: "Me contacter" },
+];
+
+export function parentSection(path: string) {
+  return navigation.find(section => section.children?.some(link => link.href === path));
+}
 
 export function pageMetadata(title: string, description: string, path: string, image: string): Metadata {
   const url = `${siteUrl}${path}`;
@@ -67,12 +93,15 @@ export function serviceJsonLd(name: string, description: string, path: string, a
 }
 
 export function breadcrumbJsonLd(label: string, path: string) {
+  const pages = [{ href: "/", label: "Accueil" }];
+  const parent = parentSection(path);
+  if (parent) pages.push(parent);
+  pages.push({ href: path, label });
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Accueil", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: label, item: `${siteUrl}${path}` },
-    ],
+    itemListElement: pages.map((page, index) => ({
+      "@type": "ListItem", position: index + 1, name: page.label, item: new URL(page.href, siteUrl).href,
+    })),
   };
 }

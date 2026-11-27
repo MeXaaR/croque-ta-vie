@@ -7,24 +7,59 @@ import { SiteHeader } from "../_components/SiteHeader";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "../_data/site";
 
 const path = "/consultation-dietetique-visio";
+const description = "Consultez Anna Lorand en visio via Google Meet, du lundi au vendredi, partout en France. Le tarif du bilan et du suivi est le même qu’en présentiel.";
 
 export const dynamic = "force-static";
-export const metadata = pageMetadata(
-  "Consultation diététique en visio partout en France",
-  "Consultez Anna Lorand via Google Meet du lundi au vendredi, partout en France.",
-  path,
-  "/images/consultation-visio.jpg",
-);
+export const metadata = pageMetadata("Consultation diététique en visio partout en France", description, path, "/images/consultation-visio.jpg");
 
 export default function VisioPage() {
-  return <main><SiteHeader /><PageHero eyebrow="Consultation en visio" title="La distance change." emphasis="Pas l’écoute." text="Un accompagnement via Google Meet, partout en France, du lundi au vendredi." image="/images/consultation-visio.jpg" alt="Bureau lumineux avec ordinateur face aux montagnes" /><Breadcrumbs current="Consultation en visio" />
-    <section className="content-section intro-grid"><div><p className="eyebrow"><span /> Simple et accessible</p><h2>Depuis chez vous.<br /><em>Partout en France.</em></h2></div><div><p className="lead">La visio permet de bénéficier d’un accompagnement personnalisé lorsque la distance ou les déplacements compliquent une consultation en présentiel.</p><p>Elle convient aussi bien à un premier bilan qu’aux rendez-vous de suivi. Vous avez seulement besoin d’une connexion internet, d’un appareil équipé d’une caméra et d’un endroit calme pour échanger avec moi.</p></div></section>
-
-    <section className="content-section split-cards"><article><span>01</span><h3>À qui convient la visio ?</h3><ul><li>Aux personnes qui vivent loin d’Arreau ou hors de la Vallée d’Aure</li><li>À celles et ceux qui préfèrent consulter depuis leur domicile</li><li>Aux personnes dont les contraintes rendent les déplacements difficiles</li><li>À toute personne située en France et disponible du lundi au vendredi</li></ul></article><article><span>02</span><h3>Ce qui reste identique</h3><ul><li>Un temps d’écoute consacré à votre mode de vie, vos habitudes et votre santé</li><li>Des conseils adaptés à vos besoins, vos contraintes et vos objectifs</li><li>Des fiches résumant les sujets abordés pendant la consultation</li><li>Un accès aux outils et aux échanges proposés dans ALIVIO</li></ul></article></section>
-
-    <section className="process-section"><article><span>01</span><h3>Avant le rendez-vous</h3><p>Installez-vous dans un endroit calme avec une connexion stable. Vous pouvez transmettre dans ALIVIO les documents utiles à l’échange, comme des comptes rendus médicaux ou des prises de sang.</p></article><article><span>02</span><h3>Pendant l’échange</h3><p>Rejoignez le lien Google Meet reçu. Je prends le temps de comprendre votre situation, réponds à vos questions et construis avec vous des objectifs réalistes.</p></article><article><span>03</span><h3>Après la consultation</h3><p>Retrouvez dans ALIVIO vos fiches pratiques, vos objectifs, des recettes et les documents partagés. La messagerie permet aussi de poser vos questions entre les rendez-vous.</p></article></section>
-
-    <section className="content-section intro-grid"><div><p className="eyebrow"><span /> Une limite claire</p><h2>Le même suivi.<br /><em>Sans mesure à distance.</em></h2></div><div><p className="lead">L’échange, les conseils et la personnalisation du suivi se déroulent comme au cabinet ou à domicile.</p><p>L’impédancemètre EBiody ne peut en revanche être utilisé qu’en présentiel. En visio, aucune mesure avec cet appareil n’est donc réalisée. Cela n’empêche pas de travailler sur vos habitudes, vos ressentis, vos difficultés et l’évolution de vos objectifs.</p></div></section>
-
-    <section className="content-section next-links"><a href="/consultations-suivis-tarifs">Voir les formats et tarifs <span>→</span></a><a href="/suivi-dietetique-alivio">Découvrir le suivi ALIVIO <span>→</span></a><a href="/consultation-dietetique-domicile-vallee-aure">Voir les consultations à domicile <span>→</span></a></section><ContactCta /><SiteFooter /><JsonLd data={serviceJsonLd("Consultation diététique en visio", "Bilan nutritionnel et consultations de suivi à distance via Google Meet, partout en France.", path, "France")} /><JsonLd data={breadcrumbJsonLd("Consultation en visio", path)} /></main>;
+  return (
+    <main>
+      <SiteHeader />
+      <PageHero eyebrow="Consultation en visio" title="La distance change." emphasis="Pas l’écoute."
+        text="Nous échangeons via Google Meet, du lundi au vendredi, où que vous soyez en France."
+        image="/images/consultation-visio.jpg" alt="Bureau avec ordinateur face aux montagnes" compact />
+      <Breadcrumbs current="En visio" path={path} />
+      <section className="content-section intro-grid">
+        <div>
+          <p className="eyebrow"><span /> Consulter à distance</p>
+          <h2>Depuis<br /><em>chez vous.</em></h2>
+        </div>
+        <div>
+          <p className="lead">Le bilan et les suivis se déroulent au même tarif qu’au cabinet ou à domicile.</p>
+          <p>Vous habitez loin d’Arreau ou avez du mal à vous libérer pour un déplacement ? En visio aussi, nous prenons le temps de parler de vos habitudes, de vos besoins et de vos objectifs.</p>
+          <a className="text-link" href="/consultations-suivis-tarifs">Voir les durées et les tarifs <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section className="process-section" aria-label="Les étapes du rendez-vous en visio">
+        <article>
+          <span>01</span><h3>Avant le rendez-vous</h3>
+          <p>Prévoyez une connexion internet, un appareil équipé d’une caméra et un endroit calme. Si vous avez des documents utiles à l’échange, vous pouvez me les transmettre dans ALIVIO.</p>
+        </article>
+        <article>
+          <span>02</span><h3>Pendant l’échange</h3>
+          <p>Ouvrez le lien Google Meet reçu pour me rejoindre. Nous faisons le point et décidons ensemble de ce que vous pourrez essayer d’ici notre prochain rendez-vous.</p>
+        </article>
+        <article>
+          <span>03</span><h3>Après la consultation</h3>
+          <p>Vous retrouvez vos fiches, vos recettes et vos objectifs dans ALIVIO. En suivi, nous reprenons vos observations et les questions qui sont venues depuis le bilan.</p>
+        </article>
+      </section>
+      <section className="content-section intro-grid">
+        <div>
+          <p className="eyebrow"><span /> Les repères du suivi</p>
+          <h2>Vos habitudes,<br /><em>vos ressentis.</em></h2>
+        </div>
+        <div>
+          <p className="lead">À distance, votre expérience au quotidien guide le suivi. Qu’est-ce qui est devenu plus simple ? Où avez-vous besoin d’un coup de main ?</p>
+          <p>Si vous souhaitez une mesure avec l’impédancemètre EBiody, elle se fait en présentiel, au cabinet ou à domicile.</p>
+          <a className="text-link" href="/consultation-dietetique-domicile-vallee-aure">Voir les possibilités en présentiel <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <ContactCta title="Envie de consulter en visio ?" />
+      <SiteFooter />
+      <JsonLd data={serviceJsonLd("Consultation diététique en visio", description, path, "France")} />
+      <JsonLd data={breadcrumbJsonLd("En visio", path)} />
+    </main>
+  );
 }

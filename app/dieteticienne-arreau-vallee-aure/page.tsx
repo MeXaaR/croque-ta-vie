@@ -22,7 +22,7 @@ export default function AnnaPage() {
     <main>
       <SiteHeader />
       <PageHero
-        eyebrow="Anna Lorand · Vallée d’Aure"
+        eyebrow="Qui suis-je ? · Anna Lorand"
         title="Ancrée ici."
         emphasis="Ouverte au vivant."
         text="Une diététicienne de la vallée, passionnée de mouvement, de montagne et d’alimentation."
@@ -30,7 +30,7 @@ export default function AnnaPage() {
         alt="Anna à cheval dans la Vallée d’Aure"
         tone="sky"
       />
-      <Breadcrumbs current="Anna à Arreau" />
+      <Breadcrumbs current="Qui suis-je ?" />
 
       <section className="content-section intro-grid">
         <div>
@@ -45,44 +45,34 @@ export default function AnnaPage() {
         </div>
       </section>
 
-      <section className="content-section split-cards">
-        <article>
-          <span>01</span>
-          <h3>De la formation au cabinet</h3>
-          <p>Attirée depuis toujours par la santé et le bien-être, j’ai suivi trois années de formation à l’EDNH de Toulouse, entre cours et stages, jusqu’à l’obtention d’un bachelor de nutritionniste, chargé de projet en nutrition.</p>
-          <p>En parallèle, j’ai travaillé pour obtenir le BTS diététique, le diplôme qui m’a permis de devenir diététicienne. Je poursuis ma formation autour de l’alimentation du sportif et de la nutrition végétale.</p>
-          <p>Après six mois aux Thermes de Capvern-les-Bains, d’abord comme stagiaire puis comme diététicienne, j’ai choisi de m’installer dans ma vallée, à la Maison de santé d’Arreau.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Qui suis-je vraiment ?</h3>
-          <p>Native de la vallée et de nature hyperactive, je suis une amoureuse de la nature, des animaux et des sports de plein air.</p>
-          <p>Je parcours la montagne à pied et à cheval, je la survole en parapente, je la grimpe en escalade et je la redécouvre en spéléologie.</p>
-          <p>Chats, chiens, lapins, chevaux, ânes et oiseaux ont aussi rejoint ma tribu au fil du temps. Ce lien quotidien au vivant et au mouvement nourrit ma manière d’accompagner : avec curiosité, énergie et bonne humeur.</p>
-        </article>
+      <section className="about anna-story">
+        <div className="about-copy">
+          <p className="eyebrow"><span /> En dehors du cabinet</p>
+          <h2>Hyperactive,<br />touche-à-tout,<br /><em>amoureuse du vivant.</em></h2>
+          <p>Native de la vallée, j’aime la montagne. Je la parcours à pied et à cheval, je la survole en parapente, je la grimpe en escalade et je la découvre aussi en spéléologie.</p>
+          <p>À la maison, il y a des chats, des chiens, des lapins, des chevaux, des ânes et des oiseaux. La nature et le mouvement font partie de ma vie autant que le plaisir de bien manger.</p>
+          <a className="button button-light" href="https://www.instagram.com/annaladiet" target="_blank" rel="noreferrer">Suivre @annaladiet <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className="about-gallery">
+          <figure className="photo photo-main"><img src="/anna-escalade.jpg" alt="Anna en pleine ascension sur une paroi rocheuse" loading="lazy" /></figure>
+          <figure className="photo photo-small"><img src="/anna-randonnee.jpg" alt="Anna en randonnée dans les Hautes-Pyrénées" loading="lazy" /></figure>
+          <figure className="photo photo-wide"><img src="/anna-cheval.jpg" alt="Anna à cheval en montagne" loading="lazy" /></figure>
+        </div>
       </section>
 
-      <section className="local-band">
+      <section className="content-section intro-grid">
+        <div><p className="eyebrow"><span /> Mon parcours</p><h2>De Toulouse<br /><em>à Arreau.</em></h2></div>
         <div>
-          <p className="eyebrow light"><span /> Au cabinet</p>
-          <h2>Maison de santé<br /><em>d’Arreau.</em></h2>
-        </div>
-        <div className="schedule-card">
-          <strong>7 avenue de la Gare<br />65240 Arreau</strong>
-          <p>Lundi, mercredi et vendredi<br />12 h — 20 h</p>
-          <p>Les consultations sont également possibles à domicile autour d’Arreau et en visio partout en France.</p>
-          <a className="button" href="/consultations-suivis-tarifs">Voir les consultations <span>→</span></a>
+          <p>J’ai suivi trois années de formation à l’EDNH de Toulouse, entre cours et stages, jusqu’à l’obtention d’un bachelor de nutritionniste, chargé de projet en nutrition. En parallèle, j’ai obtenu le BTS diététique, le diplôme qui m’a permis de devenir diététicienne.</p>
+          <p>Après six mois aux Thermes de Capvern-les-Bains, d’abord comme stagiaire puis comme diététicienne, j’ai choisi de m’installer dans ma vallée, à la Maison de santé d’Arreau. Je poursuis ma formation autour de l’alimentation du sportif et de la nutrition végétale.</p>
+          <a className="text-link" href="/approche-pluridisciplinaire">Mon travail à la Maison de santé <span>→</span></a>
         </div>
       </section>
 
-      <section className="content-section next-links">
-        <a href="/consultation-dietetique-domicile-vallee-aure">Consultation à domicile <span>→</span></a>
-        <a href="/consultation-dietetique-visio">Consultation en visio <span>→</span></a>
-      </section>
       <ContactCta />
       <SiteFooter />
       <JsonLd data={organizationJsonLd} />
-      <JsonLd data={breadcrumbJsonLd("Anna à Arreau", path)} />
+      <JsonLd data={breadcrumbJsonLd("Qui suis-je ?", path)} />
     </main>
   );
 }

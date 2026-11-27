@@ -4,20 +4,27 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 const routes = [
-  ["/", "index.html"],
-  ["/consultations-suivis-tarifs", "consultations-suivis-tarifs.html"],
-  ["/pourquoi-consulter-dieteticienne", "pourquoi-consulter-dieteticienne.html"],
-  ["/dieteticienne-arreau-vallee-aure", "dieteticienne-arreau-vallee-aure.html"],
-  ["/consultation-dietetique-domicile-vallee-aure", "consultation-dietetique-domicile-vallee-aure.html"],
-  ["/consultation-dietetique-visio", "consultation-dietetique-visio.html"],
-  ["/suivi-dietetique-alivio", "suivi-dietetique-alivio.html"],
-  ["/ateliers-dietetiques-vallee-aure", "ateliers-dietetiques-vallee-aure.html"],
-];
+  "/",
+  "/pourquoi-consulter-dieteticienne",
+  "/consultations-suivis-tarifs",
+  "/consultation-dietetique-domicile-vallee-aure",
+  "/consultation-dietetique-visio",
+  "/suivi-dietetique-alivio",
+  "/mes-outils-de-travail",
+  "/application-alivio",
+  "/impedancemetre-ebiody",
+  "/approche-pluridisciplinaire",
+  "/ateliers-dietetiques-vallee-aure",
+  "/ateliers-cuisine-la-soulane",
+  "/interventions-et-ateliers",
+  "/dieteticienne-arreau-vallee-aure",
+  "/me-contacter",
+].map(path => [path, path === "/" ? "index.html" : path.slice(1) + ".html"]);
 
 async function html(file) { return readFile(new URL(`dist/client/${file}`, root), "utf8"); }
 function count(source, pattern) { return [...source.matchAll(pattern)].length; }
 
-test("exports eight complete public pages with unique metadata", async () => {
+test("exports all fifteen public pages with unique metadata", async () => {
   const pages = await Promise.all(routes.map(async ([path, file]) => [path, await html(file)]));
   const titles = new Set();
   const canonicals = new Set();
@@ -27,16 +34,17 @@ test("exports eight complete public pages with unique metadata", async () => {
     const title = source.match(/<title>([^<]+)<\/title>/i)?.[1];
     const canonical = source.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
     assert.ok(title, `${path} title`); assert.ok(canonical, `${path} canonical`);
+    assert.equal(new URL(canonical).href, "https://croquetavie.fr" + path);
     titles.add(title); canonicals.add(canonical);
     assert.match(source, /application\/ld\+json/i, `${path} JSON-LD`);
     assert.doesNotMatch(source, /\/Users\//, `${path} contains a local filesystem path`);
   }
-  assert.equal(titles.size, 8); assert.equal(canonicals.size, 8);
+  assert.equal(titles.size, routes.length); assert.equal(canonicals.size, routes.length);
 });
 
 test("publishes exact practical information and prices", async () => {
   const all = (await Promise.all(routes.map(([, file]) => html(file)))).join("\n");
-  for (const value of ["06 79 09 49 00", "anna.lorand.diet@gmail.com", "7 avenue de la Gare", "30 km", "Google Meet", "5j/7"]) assert.match(all, new RegExp(value.replace("/", "\\/"), "i"));
+  for (const value of ["06 79 09 49 00", "anna.lorand.diet@gmail.com", "7 avenue de la Gare", "30 km", "Google Meet", "5\\s*j/7"]) assert.match(all, new RegExp(value.replace("/", "\\/"), "i"));
   for (const legacy of ["35 km", "6j/7", "environ 45 min", "GoogleMeet", "Anne Lorand"]) assert.doesNotMatch(all, new RegExp(legacy, "i"));
   const prices = await html("consultations-suivis-tarifs.html");
   for (const value of ["65 €", "45 €", "25 €", "100 €", "60 €", "35 €", "160 €"]) assert.match(prices, new RegExp(value));
@@ -49,9 +57,36 @@ test("keeps all five resource previews visible in the homepage markup", async ()
   for (const [path] of routes.slice(1)) assert.match(home, new RegExp(`href="${path}"`), `${path} must be linked from home`);
 });
 
+test("links the three home offers to separate destinations and anchors both in-person locations", async () => {
+  const home = await html("index.html");
+  const offers = home.match(/<section[^>]*id="suivis"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(offers);
+  assert.deepEqual([...offers.matchAll(/<a[^>]+href="([^"]+)"/g)].map(match => match[1]), [
+    "/consultations-suivis-tarifs", "/suivi-dietetique-alivio", "/ateliers-dietetiques-vallee-aure",
+  ]);
+  assert.match(home, /Tout est une question de quantité\./);
+  const inPerson = await html("consultation-dietetique-domicile-vallee-aure.html");
+  for (const id of ["cabinet", "domicile"]) {
+    assert.ok(home.includes(`href="/consultation-dietetique-domicile-vallee-aure#${id}"`));
+    assert.ok(inPerson.includes(`id="${id}"`));
+  }
+});
+
+test("keeps the ALIVIO logo with the tool and outside the home booking button", async () => {
+  const home = await html("index.html");
+  const hero = home.match(/<section[^>]*id="accueil"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const tools = home.match(/<section[^>]*id="outils-de-travail"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero && tools);
+  assert.doesNotMatch(hero, /alivio\.(svg|png)/);
+  assert.match(tools, /<h3><img[^>]*alt="ALIVIO"/);
+});
+
 test("exports crawl files and bounded generated imagery", async () => {
   const [robots, sitemap] = await Promise.all([readFile(new URL("dist/client/robots.txt", root), "utf8"), readFile(new URL("dist/client/sitemap.xml", root), "utf8")]);
-  assert.match(robots, /Allow: \/[\r\n]/); assert.equal(count(sitemap, /<url>/g), 8);
+  assert.match(robots, /Allow: \/[\r\n]/); assert.deepEqual(
+    [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).sort(),
+    routes.map(([path]) => path).sort(),
+  );
   await stat(new URL("dist/client/fonts/geist-latin.woff2", root));
   for (const file of ["consultations-tarifs.jpg", "consultation-domicile.jpg", "consultation-visio.jpg", "ateliers-dietetiques.jpg"]) {
     const info = await stat(new URL(`public/images/${file}`, root));

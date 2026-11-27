@@ -1,0 +1,6 @@
+@media (max-width: 480px) {
+  .pricing-section .pricing-card {
+    min-width: 0;
+    padding: 26px 22px;
+  }
+}

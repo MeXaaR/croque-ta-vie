@@ -114,7 +114,7 @@ export default function WhyPage() {
 
       <section className="content-section next-links">
         <a href="/consultations-suivis-tarifs">Comparer les consultations <span>→</span></a>
-        <a href="/suivi-dietetique-alivio">Découvrir ALIVIO <span>→</span></a>
+        <a href="/application-alivio">Découvrir ALIVIO <span>→</span></a>
         <a href="/consultation-dietetique-visio">Choisir la visio <span>→</span></a>
       </section>
       <ContactCta />

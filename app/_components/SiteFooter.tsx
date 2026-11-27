@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { address, bookingUrl, email, phoneDisplay, phoneHref, routes } from "../_data/site";
+import { address, bookingUrl, email, phoneDisplay, phoneHref } from "../_data/site";
 
 export function SiteFooter() {
   return (
@@ -10,7 +10,8 @@ export function SiteFooter() {
         <a href={bookingUrl} target="_blank" rel="noreferrer">Rendez-vous</a>
         <a href={phoneHref}>{phoneDisplay}</a>
         <a href={`mailto:${email}`}>{email}</a>
-        <a href={routes[1].href}>Tarifs</a>
+        <a href="/consultations-suivis-tarifs">Tarifs</a>
+        <a href="/me-contacter">Me contacter</a>
       </div>
       <small>{address}<br />© 2026 Anna Lorand · Diététicienne nutritionniste</small>
     </footer>

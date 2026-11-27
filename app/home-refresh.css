@@ -1,0 +1,227 @@
+.home-booking.button {
+  gap: 12px;
+  color: var(--plum);
+}
+
+.home-values.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px clamp(16px, 3vw, 44px);
+  margin: 0;
+  padding: 16px 20px;
+  list-style: none;
+  white-space: normal;
+  text-transform: uppercase;
+}
+
+.home-values li {
+  display: inline-flex;
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 44px);
+}
+
+.home-values li + li::before {
+  content: "✦" / "";
+  color: var(--terracotta);
+}
+
+.home-welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 280px);
+  gap: clamp(36px, 7vw, 100px);
+  align-items: center;
+}
+
+.home-welcome-copy {
+  max-width: 610px;
+}
+
+.home-welcome-copy > p:not(.eyebrow) {
+  margin-top: 12px;
+  line-height: 1.65;
+  color: #554d47;
+}
+
+.home-welcome-copy > .lead {
+  margin-top: 26px;
+}
+
+.welcome-portrait {
+  margin: 0 7px;
+  padding: 8px;
+  background: var(--paper);
+  box-shadow: 7px 8px 0 var(--butter);
+  transform: rotate(2deg);
+}
+
+.welcome-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 57%;
+}
+
+.quantity-note {
+  align-self: flex-start;
+  margin: 7px 0 0 16px;
+  padding: 10px 16px;
+  transform: rotate(2deg);
+  background: var(--butter);
+  color: var(--plum);
+  font: italic 18px/1.35 Georgia, serif;
+  box-shadow: 5px 5px 0 rgb(0 0 0 / 18%);
+}
+
+.home-page .role {
+  padding-bottom: 45px;
+}
+
+.home-page .resources {
+  padding-top: 45px;
+}
+
+.home-page .followups-head > .eyebrow span {
+  background: var(--plum);
+}
+
+.home-page .followup-grid article {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-page .followup-grid .text-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.home-page .followup-grid p {
+  margin-bottom: 22px;
+}
+
+.home-tools h2 {
+  margin-bottom: 36px;
+}
+
+.home-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-tool {
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.home-tool h3 {
+  font: 400 clamp(29px, 3vw, 44px)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.home-tool p {
+  margin: 20px 0 6px;
+  line-height: 1.65;
+}
+
+.home-tool .app-links {
+  gap: 10px 16px;
+}
+
+.home-tool-alivio {
+  background: #f6f2ff;
+  color: var(--plum);
+}
+
+.home-tool-ebiody {
+  background: var(--butter);
+}
+
+.home-tool-team {
+  background: var(--sky);
+}
+
+@media (max-width: 950px) {
+  .home-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tool {
+    padding: 30px;
+  }
+
+  .home-page .followup-grid article {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-values.ticker {
+    gap: 6px 16px;
+    padding: 12px 20px;
+  }
+
+  .home-values li {
+    column-gap: 5px;
+    font-size: 10px;
+    letter-spacing: .10em;
+  }
+
+  .home-values li::before {
+    content: "✦" / "";
+    color: var(--terracotta);
+  }
+
+  .home-welcome {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .welcome-portrait {
+    width: min(65vw, 220px);
+    justify-self: center;
+  }
+
+  .home-page .role {
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+
+  .home-page .resources {
+    padding-top: 28px;
+  }
+
+  .home-page .followups-head {
+    gap: 12px;
+  }
+
+  .home-page .followup-grid article {
+    padding: 26px;
+  }
+
+  .home-page .followup-grid h3 {
+    margin-top: 20px;
+  }
+
+  .home-tools h2 {
+    margin-bottom: 28px;
+  }
+}
+
+/* Keep the five overlapping sheets inside their own column as the layout scales. */
+.home-page .resource-stack {
+  width: min(100%, 560px);
+  height: auto;
+  aspect-ratio: 1 / 1.18;
+}
+
+.home-page .resource-card {
+  width: 65%;
+}
+
+.home-page .resource-card:nth-child(1) { left: 2%; top: 19%; }
+.home-page .resource-card:nth-child(2) { left: 8%; top: 15%; }
+.home-page .resource-card:nth-child(3) { left: 14%; top: 11%; }
+.home-page .resource-card:nth-child(4) { left: 20%; top: 7%; }
+.home-page .resource-card:nth-child(5) { left: 26%; top: 3%; }
